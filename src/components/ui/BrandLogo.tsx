@@ -10,10 +10,10 @@ export function BrandLogo({
   return (
     <img
       src={site.assets.logo}
-      alt="Official Kelestia logo"
+      alt="Official Kelestia crest"
       width={size}
       height={size}
-      className={`max-w-none shrink-0 object-contain ${className}`}
+      className={`brand-crest max-w-none shrink-0 object-contain ${className}`}
       style={{ width: size, height: size }}
     />
   );

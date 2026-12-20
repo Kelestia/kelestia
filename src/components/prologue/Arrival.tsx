@@ -1,14 +1,40 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
 import { AtmosphereLayers } from "@/components/art/AtmosphereLayers";
 import { FloatingCrystal } from "@/components/art/FloatingCrystal";
 import { ParallaxArt } from "@/components/art/ParallaxArt";
 import { StarfieldOverlay } from "@/components/three/StarfieldOverlay";
 import { art } from "@/data/art";
+import { emitStarlight } from "@/lib/starlight";
+
+type Ripple = { id: number; x: number; y: number };
 
 export function Arrival() {
+  const [ripples, setRipples] = useState<Ripple[]>([]);
+
+  function onSkyActivate(event: MouseEvent<HTMLElement>) {
+    const target = event.target as HTMLElement;
+    if (target.closest("a, button")) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ripple = {
+      id: Date.now() + Math.random(),
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+    };
+    setRipples((current) => [...current.slice(-5), ripple]);
+    emitStarlight(event.clientX, event.clientY);
+    window.setTimeout(() => {
+      setRipples((current) => current.filter((item) => item.id !== ripple.id));
+    }, 1100);
+  }
+
   return (
-    <section id="arrival" className="prologue-stage">
+    <section id="arrival" className="prologue-stage" onClick={onSkyActivate}>
       <ParallaxArt
         src={art.heroUniverse}
         alt="A ringed violet world and floating crystal citadels in deep space"
@@ -19,6 +45,14 @@ export function Arrival() {
       <StarfieldOverlay />
       <div className="arrival-scrim" />
       <div className="prologue-fade-bottom fade-void-bottom" />
+
+      {ripples.map((ripple) => (
+        <span
+          key={ripple.id}
+          className="starlight-ripple"
+          style={{ left: ripple.x, top: ripple.y }}
+        />
+      ))}
 
       <FloatingCrystal
         variant="shard"

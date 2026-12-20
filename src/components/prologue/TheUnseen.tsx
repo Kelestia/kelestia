@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useDiscovery } from "@/components/experience/DiscoveryProvider";
 import { art } from "@/data/art";
 import { unseenClues } from "@/data/prologue";
 
 const IMAGE_WIDTH = 1280;
 const IMAGE_HEIGHT = 720;
+const LENS_RADIUS = 168;
+const RESONANCE_DISTANCE = 118;
 
 function coverPoint(
   boxWidth: number,
@@ -27,9 +30,12 @@ function coverPoint(
 export function TheUnseen() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
+  const [resonating, setResonating] = useState<string | null>(null);
+  const [lens, setLens] = useState({ x: 0, y: 0, visible: false });
   const [points, setPoints] = useState<Record<string, { left: number; top: number }>>(
     {},
   );
+  const { discoveredClues, discoverClue } = useDiscovery();
   const current = unseenClues.find((clue) => clue.id === active);
 
   useEffect(() => {
@@ -55,15 +61,63 @@ export function TheUnseen() {
     };
   }, []);
 
+  function lockClue(id: string) {
+    setActive(id);
+    discoverClue(id);
+  }
+
+  function onLensMove(event: PointerEvent<HTMLDivElement>) {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(pointer: fine) and (hover: hover)");
+    if (motion.matches || !fine.matches) return;
+
+    const rect = stage.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    setLens({ x, y, visible: true });
+
+    let nearest: string | null = null;
+    let nearestDistance = RESONANCE_DISTANCE;
+    for (const clue of unseenClues) {
+      const point = points[clue.id];
+      if (!point) continue;
+      const distance = Math.hypot(point.left - x, point.top - y);
+      if (distance < nearestDistance) {
+        nearest = clue.id;
+        nearestDistance = distance;
+      }
+    }
+    setResonating(nearest);
+  }
+
   return (
     <section id="the-unseen" className="prologue-stage bg-[#100c18]">
-      <div className="relative hidden min-h-screen md:block" ref={stageRef}>
+      <div
+        className="relative hidden min-h-screen md:block"
+        ref={stageRef}
+        onPointerMove={onLensMove}
+        onPointerLeave={() => {
+          setLens((currentLens) => ({ ...currentLens, visible: false }));
+          setResonating(null);
+        }}
+        onClick={() => {
+          if (resonating) lockClue(resonating);
+        }}
+      >
         <img
           src={art.theUnseen}
           alt="A misted sanctuary corridor of violet crystal and wet stone"
           className="prologue-art object-center"
         />
         <div className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(180deg,rgba(16,12,24,0.5),transparent_26%,transparent_68%,rgba(16,12,24,0.62))]" />
+        <div
+          className={`unseen-lens ${lens.visible ? "unseen-lens-visible" : ""}`}
+          style={{
+            background: `radial-gradient(circle ${LENS_RADIUS}px at ${lens.x}px ${lens.y}px, rgba(232, 229, 244, 0.08) 0%, rgba(185, 149, 245, 0.05) 28%, rgba(8, 6, 16, 0.18) 52%, rgba(8, 6, 16, 0.72) 100%)`,
+          }}
+        />
         <div className="prologue-fade-top fade-mist-top" />
         <div className="prologue-fade-bottom fade-mist-bottom" />
 
@@ -79,17 +133,23 @@ export function TheUnseen() {
         {unseenClues.map((clue) => {
           const point = points[clue.id];
           if (!point) return null;
+          const discovered = discoveredClues.includes(clue.id);
           return (
             <button
               key={clue.id}
               type="button"
-              className="clue-marker"
+              className={`clue-marker ${resonating === clue.id ? "clue-marker-resonate" : ""} ${
+                discovered ? "clue-marker-found" : ""
+              }`}
               style={{ left: point.left, top: point.top }}
               aria-pressed={active === clue.id}
               aria-label={clue.label}
-              onMouseEnter={() => setActive(clue.id)}
-              onFocus={() => setActive(clue.id)}
-              onClick={() => setActive(clue.id)}
+              onMouseEnter={() => lockClue(clue.id)}
+              onFocus={() => lockClue(clue.id)}
+              onClick={(event) => {
+                event.stopPropagation();
+                lockClue(clue.id);
+              }}
             />
           );
         })}
@@ -120,11 +180,11 @@ export function TheUnseen() {
             <button
               key={clue.id}
               type="button"
-              className="clue-marker"
+              className={`clue-marker ${discoveredClues.includes(clue.id) ? "clue-marker-found" : ""}`}
               style={{ left: `${clue.x}%`, top: `${clue.y}%` }}
               aria-pressed={active === clue.id}
               aria-label={clue.label}
-              onClick={() => setActive(clue.id)}
+              onClick={() => lockClue(clue.id)}
             />
           ))}
         </div>
@@ -144,7 +204,7 @@ export function TheUnseen() {
                   : "border-white/15 text-silver/80"
               }`}
               aria-pressed={active === clue.id}
-              onClick={() => setActive(clue.id)}
+              onClick={() => lockClue(clue.id)}
             >
               {clue.label}
             </button>

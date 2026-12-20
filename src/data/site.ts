@@ -7,8 +7,7 @@ export const site = {
   discordInvite: "https://discord.gg/kelestia",
   locale: "en_US",
   assets: {
-    logo: "/assets/branding/icon-circle.png",
-    icon: "/assets/branding/icon.png",
+    logo: "/assets/branding/logo.png",
     ogImage: "/og-image.png",
   },
 } as const;

@@ -28,7 +28,7 @@ export function EntranceVeil() {
       className="entrance-veil fixed inset-0 z-[70] flex items-center justify-center bg-[#060918]"
       aria-hidden="true"
     >
-      <BrandLogo size={108} />
+      <BrandLogo size={128} />
     </div>
   );
 }

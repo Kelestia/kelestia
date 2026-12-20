@@ -75,3 +75,8 @@ export const fragments = [
       "A story can remain even after every voice that carried it has gone quiet...",
   },
 ] as const;
+
+export const archiveInscription =
+  "The archive is not complete. It was never meant to be.";
+
+export const TRACE_TOTAL = unseenClues.length + fragments.length;

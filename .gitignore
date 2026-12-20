@@ -31,6 +31,9 @@ yarn-error.log*
 # env files
 .env*
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

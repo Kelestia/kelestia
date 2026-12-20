@@ -58,6 +58,7 @@ h3 {
   overflow: hidden;
   min-height: 100vh;
   background: #060918;
+  scroll-margin-top: 4.75rem;
 }
 
 .prologue-art {
@@ -291,6 +292,304 @@ h3 {
   background: rgba(234, 203, 154, 0.16);
 }
 
+.brand-crest {
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 16px rgba(185, 149, 245, 0.34))
+    drop-shadow(0 10px 18px rgba(6, 9, 24, 0.42));
+}
+
+.starlight-cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.starlight-cursor-trail {
+  position: absolute;
+  inset: 0;
+}
+
+.starlight-cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 231, 200, 0.95) 0%, rgba(185, 149, 245, 0.35) 38%, transparent 72%);
+  box-shadow: 0 0 22px rgba(234, 203, 154, 0.35);
+  will-change: transform;
+}
+
+.depth-rail-label,
+.depth-rail-count {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(232, 229, 244, 0.55);
+}
+
+.depth-pip {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  transition:
+    background 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.depth-pip-lit {
+  background: rgba(234, 203, 154, 0.92);
+  box-shadow: 0 0 8px rgba(234, 203, 154, 0.55);
+}
+
+.starlight-ripple {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 203, 154, 0.7);
+  box-shadow: 0 0 18px rgba(185, 149, 245, 0.28);
+  animation: starlight-ripple 1.05s ease-out forwards;
+}
+
+.exists-mist-part,
+.exists-beams,
+.exists-wave {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.exists-mist-part {
+  background: radial-gradient(
+    circle 220px at var(--mist-x, 62%) var(--mist-y, 48%),
+    rgba(8, 16, 32, 0.02) 0%,
+    rgba(186, 214, 240, 0.08) 34%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+.exists-beams {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 28%,
+      rgba(201, 222, 245, 0.08) 46%,
+      rgba(234, 203, 154, 0.1) 54%,
+      transparent 72%
+    );
+  transform: translate3d(var(--beam-shift, 0px), calc(var(--exists-depth, 0) * -18px), 0);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.exists-wave {
+  background: radial-gradient(ellipse 70% 28% at 50% 78%, rgba(201, 222, 245, 0.0), transparent 70%);
+  opacity: 0;
+}
+
+.exists-wave-active {
+  animation: mist-wave 1.15s ease-out;
+}
+
+.unseen-lens {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.unseen-lens-visible {
+  opacity: 1;
+}
+
+.clue-marker-resonate {
+  box-shadow:
+    0 0 0 8px rgba(234, 203, 154, 0.08),
+    0 0 22px rgba(185, 149, 245, 0.42);
+}
+
+.clue-marker-found {
+  border-color: rgba(234, 203, 154, 0.92);
+  background: rgba(234, 203, 154, 0.2);
+}
+
+.fragment-tablet {
+  overflow: hidden;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(180deg, rgba(18, 16, 32, 0.55), rgba(6, 9, 24, 0.38)),
+    rgba(6, 9, 24, 0.28);
+}
+
+.fragment-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 42%
+  );
+  opacity: 0.7;
+}
+
+.fragment-sigil {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.7rem;
+  width: 4.4rem;
+  opacity: 0.38;
+  animation: sigil-rotate 28s linear infinite;
+}
+
+.fragment-sigil-open {
+  opacity: 0.82;
+  animation-duration: 42s;
+  filter: drop-shadow(0 0 12px rgba(234, 203, 154, 0.28));
+}
+
+.archive-inscription {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.archive-inscription-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.horizon-plane-near {
+  z-index: 1;
+  opacity: 0.26;
+  mix-blend-mode: screen;
+}
+
+.horizon-focused .horizon-plane-far {
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.horizon-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 12px rgba(201, 222, 245, 0.7);
+  animation: mote-float 8s ease-in-out infinite;
+}
+
+.horizon-mote-a {
+  top: 28%;
+  left: 62%;
+}
+
+.horizon-mote-b {
+  top: 46%;
+  left: 74%;
+  animation-delay: -2.4s;
+}
+
+.horizon-mote-c {
+  top: 34%;
+  left: 48%;
+  animation-delay: -4.1s;
+}
+
+.invite-radiance,
+.invite-orbit {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.invite-radiance {
+  background: radial-gradient(circle at 50% 46%, rgba(234, 203, 154, 0.08), transparent 34%);
+  transition: opacity 280ms ease, background 280ms ease;
+}
+
+.invitation-radiant .invite-radiance {
+  background: radial-gradient(circle at 50% 46%, rgba(234, 203, 154, 0.28), transparent 42%);
+}
+
+.invite-orbit {
+  display: grid;
+  place-items: center;
+}
+
+.invite-mote {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(244, 231, 200, 0.9);
+  box-shadow: 0 0 12px rgba(234, 203, 154, 0.7);
+  animation: invite-orbit 16s linear infinite;
+}
+
+.invite-mote-b {
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+
+.invite-mote-c {
+  animation-duration: 22s;
+  animation-delay: -8s;
+}
+
+.invite-mote-d {
+  animation-duration: 18s;
+  animation-delay: -12s;
+}
+
+.invite-crest {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease;
+}
+
+.invite-crest-image {
+  width: min(42vw, 13.25rem) !important;
+  height: min(42vw, 13.25rem) !important;
+}
+
+.discord-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 48% 42% at 50% 38%, rgba(6, 9, 24, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(6, 9, 24, 0.42) 0%, transparent 24%, transparent 72%, rgba(6, 9, 24, 0.62) 100%);
+}
+
+.discord-whisper {
+  min-height: 11.5rem;
+}
+
+.discord-whisper[data-open="true"] {
+  border-color: rgba(234, 203, 154, 0.5);
+  box-shadow: 0 0 28px rgba(185, 149, 245, 0.14);
+}
+
 .quiet-cta {
   display: inline-flex;
   align-items: center;
@@ -354,6 +653,61 @@ h3 {
   }
   to {
     transform: translate3d(1.8%, -0.8%, 0);
+  }
+}
+
+@keyframes starlight-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(8.5);
+  }
+}
+
+@keyframes mist-wave {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sigil-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mote-float {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 0.9;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes invite-orbit {
+  from {
+    transform: rotate(0deg) translateX(min(24vw, 11.2rem)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(min(24vw, 11.2rem)) rotate(-360deg);
   }
 }
 
@@ -433,8 +787,23 @@ h3 {
   .crystal-float-delayed,
   .exists-mist,
   .scroll-cue,
-  .entrance-veil {
+  .entrance-veil,
+  .starlight-ripple,
+  .exists-wave-active,
+  .fragment-sigil,
+  .horizon-mote,
+  .invite-mote {
     animation: none;
+  }
+
+  .starlight-cursor,
+  .unseen-lens {
+    display: none;
+  }
+
+  .fragment-tablet,
+  .invite-crest {
+    transform: none !important;
   }
 
   .entrance-veil {

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { usePointerParallax } from "@/components/art/usePointerParallax";
+import { useDiscovery } from "@/components/experience/DiscoveryProvider";
 import { art } from "@/data/art";
-import { fragments } from "@/data/prologue";
+import { archiveInscription, fragments } from "@/data/prologue";
 
 const placements = [
   "md:col-span-7 md:mr-10",
@@ -13,9 +14,83 @@ const placements = [
   "md:col-span-7 md:col-start-3 md:mt-6",
 ];
 
+const glyphs = {
+  one: art.glyphOne,
+  two: art.glyphTwo,
+  three: art.glyphThree,
+} as const;
+
+function FragmentTablet({
+  fragment,
+  placement,
+  open,
+  onToggle,
+}: {
+  fragment: (typeof fragments)[number];
+  placement: string;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, sx: 50, sy: 50 });
+
+  function onMove(event: PointerEvent<HTMLButtonElement>) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(pointer: fine) and (hover: hover)");
+    if (motion.matches || !fine.matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - y) * 9,
+      ry: (x - 0.5) * 11,
+      sx: x * 100,
+      sy: y * 100,
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      data-open={open}
+      className={`fragment-panel fragment-tablet px-6 py-6 text-left ${placement}`}
+      style={{
+        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        ["--sheen-x" as string]: `${tilt.sx}%`,
+        ["--sheen-y" as string]: `${tilt.sy}%`,
+      }}
+      onPointerMove={onMove}
+      onPointerLeave={() => setTilt({ rx: 0, ry: 0, sx: 50, sy: 50 })}
+      onClick={onToggle}
+    >
+      <span className="fragment-sheen" />
+      <span className="fragment-corner fragment-corner-tl" />
+      <span className="fragment-corner fragment-corner-tr" />
+      <span className="fragment-corner fragment-corner-bl" />
+      <span className="fragment-corner fragment-corner-br" />
+      <img
+        src={glyphs[fragment.glyph]}
+        alt=""
+        className={`fragment-sigil glyph-screen ${open ? "fragment-sigil-open" : ""}`}
+      />
+      <p className="relative z-[1] font-display text-2xl leading-snug text-white">
+        {fragment.line}
+      </p>
+      <p
+        className={`relative z-[1] mt-4 text-sm leading-7 text-silver/80 transition duration-500 ${
+          open ? "max-h-40 opacity-100" : "max-h-0 overflow-hidden opacity-0"
+        }`}
+      >
+        {fragment.unfolding}
+      </p>
+    </button>
+  );
+}
+
 export function Fragments() {
   const [openId, setOpenId] = useState<string | null>(null);
   const offset = usePointerParallax();
+  const { openedFragments, openFragment } = useDiscovery();
+  const archiveComplete = openedFragments.length === fragments.length;
 
   return (
     <section id="fragments" className="prologue-stage bg-[#060918] py-28">
@@ -59,31 +134,28 @@ export function Fragments() {
           {fragments.map((fragment, index) => {
             const open = openId === fragment.id;
             return (
-              <button
+              <FragmentTablet
                 key={fragment.id}
-                type="button"
-                data-open={open}
-                className={`fragment-panel px-6 py-6 text-left ${placements[index]}`}
-                onClick={() => setOpenId(open ? null : fragment.id)}
-              >
-                <span className="fragment-corner fragment-corner-tl" />
-                <span className="fragment-corner fragment-corner-tr" />
-                <span className="fragment-corner fragment-corner-bl" />
-                <span className="fragment-corner fragment-corner-br" />
-                <p className="font-display text-2xl leading-snug text-white">
-                  {fragment.line}
-                </p>
-                <p
-                  className={`mt-4 text-sm leading-7 text-silver/80 transition duration-500 ${
-                    open ? "max-h-40 opacity-100" : "max-h-0 overflow-hidden opacity-0"
-                  }`}
-                >
-                  {fragment.unfolding}
-                </p>
-              </button>
+                fragment={fragment}
+                placement={placements[index]}
+                open={open}
+                onToggle={() => {
+                  const next = open ? null : fragment.id;
+                  setOpenId(next);
+                  if (next) openFragment(fragment.id);
+                }}
+              />
             );
           })}
         </div>
+
+        <p
+          className={`archive-inscription mt-16 text-center font-display text-xl text-gold/90 sm:text-2xl ${
+            archiveComplete ? "archive-inscription-visible" : ""
+          }`}
+        >
+          {archiveInscription}
+        </p>
       </div>
     </section>
   );
