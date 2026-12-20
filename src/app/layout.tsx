@@ -12,8 +12,13 @@ export const metadata: Metadata = {
     canonical: site.domain,
   },
   icons: {
-    icon: [{ url: "/favicon.ico" }, { url: "/assets/branding/logo.png", type: "image/png" }],
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/assets/branding/logo.png", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
   },
   openGraph: {
     title: `${site.name} — ${site.tagline}`,
