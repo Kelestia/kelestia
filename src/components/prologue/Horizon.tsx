@@ -87,10 +87,10 @@ export function Horizon() {
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl items-end px-5 pb-24 pt-28 sm:px-8">
         <div className="max-w-xl">
-          <p className="font-display text-3xl leading-snug text-white sm:text-5xl">
+          <p className="font-display text-3xl leading-snug text-white drop-shadow-[0_2px_18px_rgba(6,12,28,0.9)] sm:text-5xl">
             You have only seen the surface.
           </p>
-          <p className="mt-5 font-display text-3xl leading-snug text-white sm:text-5xl">
+          <p className="mt-5 font-display text-3xl leading-snug text-white drop-shadow-[0_2px_18px_rgba(6,12,28,0.9)] sm:text-5xl">
             There is more beyond the horizon.
           </p>
           <button

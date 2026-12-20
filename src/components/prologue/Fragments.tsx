@@ -52,6 +52,7 @@ function FragmentTablet({
     <button
       type="button"
       data-open={open}
+      aria-expanded={open}
       className={`fragment-panel fragment-tablet px-6 py-6 text-left ${placement}`}
       style={{
         transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
@@ -72,12 +73,12 @@ function FragmentTablet({
         alt=""
         className={`fragment-sigil glyph-screen ${open ? "fragment-sigil-open" : ""}`}
       />
-      <p className="relative z-[1] font-display text-2xl leading-snug text-white">
+      <p className="relative z-[1] pr-12 font-display text-2xl leading-snug text-white">
         {fragment.line}
       </p>
       <p
-        className={`relative z-[1] mt-4 text-sm leading-7 text-silver/80 transition duration-500 ${
-          open ? "max-h-40 opacity-100" : "max-h-0 overflow-hidden opacity-0"
+        className={`relative z-[1] text-sm leading-7 text-silver/80 transition duration-500 ${
+          open ? "mt-4 max-h-[28rem] opacity-100" : "mt-0 max-h-0 overflow-hidden opacity-0"
         }`}
       >
         {fragment.unfolding}
@@ -150,7 +151,7 @@ export function Fragments() {
         </div>
 
         <p
-          className={`archive-inscription mt-16 text-center font-display text-xl text-gold/90 sm:text-2xl ${
+          className={`archive-inscription mx-auto mt-16 max-w-2xl text-center font-display text-xl leading-9 text-gold/90 sm:text-2xl ${
             archiveComplete ? "archive-inscription-visible" : ""
           }`}
         >

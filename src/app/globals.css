@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -58,7 +59,7 @@ h3 {
   overflow: hidden;
   min-height: 100vh;
   background: #060918;
-  scroll-margin-top: 4.75rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .prologue-art {
@@ -129,8 +130,8 @@ h3 {
   pointer-events: none;
   position: absolute;
   inset: 0 0 auto;
-  height: 6.5rem;
-  background: linear-gradient(180deg, rgba(6, 9, 24, 0.72) 0%, rgba(6, 9, 24, 0.28) 58%, transparent 100%);
+  height: 7.25rem;
+  background: linear-gradient(180deg, rgba(6, 9, 24, 0.98) 0%, rgba(6, 9, 24, 0.86) 58%, transparent 100%);
 }
 
 .arrival-scrim {
@@ -170,8 +171,9 @@ h3 {
   inset: 0;
   z-index: 4;
   background:
-    radial-gradient(ellipse 46% 38% at 22% 72%, rgba(8, 14, 32, 0.62) 0%, rgba(8, 14, 32, 0.28) 48%, transparent 74%),
-    linear-gradient(180deg, transparent 58%, rgba(8, 16, 36, 0.28) 100%);
+    radial-gradient(ellipse 52% 44% at 22% 74%, rgba(8, 14, 32, 0.78) 0%, rgba(8, 14, 32, 0.4) 52%, transparent 76%),
+    linear-gradient(90deg, rgba(8, 14, 32, 0.58) 0%, rgba(8, 14, 32, 0.22) 38%, transparent 64%),
+    linear-gradient(180deg, transparent 52%, rgba(8, 16, 36, 0.38) 100%);
 }
 
 .invite-scrim {
@@ -590,6 +592,75 @@ h3 {
   box-shadow: 0 0 28px rgba(185, 149, 245, 0.14);
 }
 
+.preface-band {
+  min-height: auto;
+}
+
+.glimpse-tab {
+  position: relative;
+  padding-bottom: 0.35rem;
+}
+
+.glimpse-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.05rem;
+  height: 1px;
+  background: rgba(234, 203, 154, 0.85);
+}
+
+.glimpse-figure {
+  border: 1px solid rgba(232, 229, 244, 0.12);
+  background: rgba(6, 9, 24, 0.35);
+}
+
+.status-tag {
+  display: inline-block;
+  border-bottom: 1px solid rgba(234, 203, 154, 0.45);
+  padding-bottom: 0.2rem;
+  color: rgba(234, 203, 154, 0.92);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.dispatch-entry {
+  border-top: 1px solid rgba(232, 229, 244, 0.12);
+  padding: 2rem 0 2.15rem;
+}
+
+.dispatch-entry:last-child {
+  border-bottom: 1px solid rgba(232, 229, 244, 0.12);
+}
+
+.faq-item button:focus-visible,
+.glimpse-tab:focus-visible,
+.quiet-cta:focus-visible,
+.site-footer a:focus-visible {
+  outline: 1px solid rgba(234, 203, 154, 0.8);
+  outline-offset: 3px;
+}
+
+.legal-stage {
+  min-height: auto;
+}
+
+.legal-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    linear-gradient(90deg, rgba(6, 9, 24, 0.78) 0%, rgba(6, 9, 24, 0.5) 46%, rgba(6, 9, 24, 0.18) 78%, transparent 100%),
+    linear-gradient(180deg, rgba(6, 9, 24, 0.42) 0%, transparent 22%, transparent 78%, rgba(6, 9, 24, 0.62) 100%);
+}
+
+.site-footer a {
+  color: rgba(232, 229, 244, 0.78);
+}
+
 .quiet-cta {
   display: inline-flex;
   align-items: center;
@@ -766,7 +837,11 @@ h3 {
 
   .horizon-scrim {
     background:
-      linear-gradient(180deg, transparent 36%, rgba(8, 14, 32, 0.42) 62%, rgba(8, 14, 32, 0.7) 100%);
+      linear-gradient(180deg, rgba(8, 14, 32, 0.18) 0%, rgba(8, 14, 32, 0.28) 34%, rgba(8, 14, 32, 0.62) 64%, rgba(8, 14, 32, 0.82) 100%);
+  }
+
+  .glimpse-tab[aria-selected="true"]::after {
+    bottom: -0.2rem;
   }
 }
 
