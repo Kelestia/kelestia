@@ -1,0 +1,20 @@
+import { site } from "@/data/site";
+
+export function BrandLogo({
+  size = 44,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <img
+      src={site.assets.logo}
+      alt="Official Kelestia logo"
+      width={size}
+      height={size}
+      className={`max-w-none shrink-0 object-contain ${className}`}
+      style={{ width: size, height: size }}
+    />
+  );
+}

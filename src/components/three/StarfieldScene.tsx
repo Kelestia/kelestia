@@ -1,0 +1,150 @@
+"use client";
+
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+
+function makePositions(count: number, spread: number) {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) {
+    positions[i * 3] = (Math.random() - 0.5) * spread;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * spread * 0.72;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
+  }
+  return positions;
+}
+
+function CameraParallax() {
+  useFrame(({ camera, pointer }) => {
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.x * 0.38, 0.045);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, pointer.y * 0.22, 0.045);
+    camera.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+function StarLayer({
+  count,
+  size,
+  color,
+  drift,
+}: {
+  count: number;
+  size: number;
+  color: string;
+  drift: number;
+}) {
+  const ref = useRef<THREE.Points>(null);
+  const positions = useMemo(() => makePositions(count, 14), [count]);
+
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    ref.current.rotation.y = clock.elapsedTime * 0.012 * drift;
+    ref.current.position.y = Math.sin(clock.elapsedTime * 0.08) * 0.04;
+  });
+
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color={color}
+        size={size}
+        transparent
+        opacity={0.82}
+        depthWrite={false}
+        sizeAttenuation
+      />
+    </points>
+  );
+}
+
+function CosmicDust({ count }: { count: number }) {
+  const ref = useRef<THREE.Points>(null);
+  const positions = useMemo(() => makePositions(count, 12), [count]);
+
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    ref.current.rotation.z = clock.elapsedTime * 0.012;
+    ref.current.position.y = ((clock.elapsedTime * 0.035) % 1.2) - 0.6;
+  });
+
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color="#EACB9A"
+        size={0.032}
+        transparent
+        opacity={0.48}
+        depthWrite={false}
+        sizeAttenuation
+      />
+    </points>
+  );
+}
+
+function ShootingStar() {
+  const ref = useRef<THREE.Mesh>(null);
+  const cycle = useRef({ wait: 2.8, life: 0 });
+
+  useFrame((_, delta) => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const material = mesh.material as THREE.MeshBasicMaterial;
+
+    if (cycle.current.life <= 0) {
+      cycle.current.wait -= delta;
+      mesh.visible = false;
+      if (cycle.current.wait <= 0) {
+        cycle.current.life = 0.9;
+        cycle.current.wait = 5.2 + Math.random() * 5.5;
+        mesh.position.set(-4.6, 1.7 + Math.random() * 1.3, 0);
+        mesh.rotation.z = -0.4;
+      }
+      return;
+    }
+
+    cycle.current.life -= delta;
+    mesh.visible = true;
+    mesh.position.x += delta * 7.1;
+    mesh.position.y -= delta * 2.4;
+    material.opacity = Math.max(0, cycle.current.life * 0.85);
+  });
+
+  return (
+    <mesh ref={ref} visible={false}>
+      <planeGeometry args={[1.55, 0.016]} />
+      <meshBasicMaterial color="#E8E5F4" transparent opacity={0} depthWrite={false} />
+    </mesh>
+  );
+}
+
+export function StarfieldScene({ mobile = false }: { mobile?: boolean }) {
+  const stars = mobile ? 140 : 380;
+  const dust = mobile ? 22 : 64;
+
+  return (
+    <Canvas
+      className="absolute inset-0"
+      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+      camera={{ position: [0, 0, 6], fov: 52 }}
+      dpr={[1, mobile ? 1.2 : 1.55]}
+      style={{ background: "transparent" }}
+    >
+      <CameraParallax />
+      <StarLayer count={stars} size={mobile ? 0.026 : 0.032} color="#E8E5F4" drift={1} />
+      <StarLayer
+        count={Math.round(stars * 0.32)}
+        size={mobile ? 0.018 : 0.022}
+        color="#B995F5"
+        drift={1.35}
+      />
+      <CosmicDust count={dust} />
+      {mobile ? null : <ShootingStar />}
+    </Canvas>
+  );
+}

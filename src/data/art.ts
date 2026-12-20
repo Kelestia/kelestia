@@ -1,0 +1,17 @@
+export const art = {
+  heroUniverse: "/assets/environments/hero-universe.webp",
+  somethingExists: "/assets/environments/something-exists.webp",
+  theUnseen: "/assets/environments/the-unseen.webp",
+  galaxyBackground: "/assets/environments/galaxy-background.webp",
+  beyondTheHorizon: "/assets/environments/beyond-the-horizon.webp",
+  theInvitation: "/assets/environments/the-invitation.webp",
+  ringedPlanet: "/assets/planets/ringed-planet.webp",
+  distantMoon: "/assets/planets/distant-moon.webp",
+  crystalShard: "/assets/crystals/floating-crystal-1.webp",
+  crystalCluster: "/assets/crystals/floating-crystal-2.webp",
+  nebulaGlow: "/assets/effects/nebula-glow.webp",
+  starlightDust: "/assets/effects/starlight-dust.webp",
+  glyphOne: "/assets/symbols/artifact-glyph-1.webp",
+  glyphTwo: "/assets/symbols/artifact-glyph-2.webp",
+  glyphThree: "/assets/symbols/artifact-glyph-3.webp",
+} as const;
