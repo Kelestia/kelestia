@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { EntranceVeil } from "@/components/prologue/EntranceVeil";
-import { PrologueNav } from "@/components/prologue/PrologueNav";
+import { ExperienceShell } from "@/components/experience/ExperienceShell";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -13,10 +12,7 @@ export const metadata: Metadata = {
     canonical: site.domain,
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/assets/branding/icon-circle.png", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.ico" }, { url: "/assets/branding/logo.png", type: "image/png" }],
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
@@ -52,16 +48,12 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <a
-          href="#arrival"
+          href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[#060918] focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
-        <EntranceVeil />
-        <PrologueNav />
-        <main id="main" className="relative">
-          {children}
-        </main>
+        <ExperienceShell>{children}</ExperienceShell>
       </body>
     </html>
   );
