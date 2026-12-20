@@ -78,7 +78,7 @@ export function Arrival() {
             Not everything that exists can be explained. Not everything waiting
             to be discovered has a name.
           </p>
-          <a href="#something-exists" className="quiet-cta mt-9 px-7 py-3 text-xs">
+          <a href="#preface" className="quiet-cta mt-9 px-7 py-3 text-xs">
             Enter the Unknown
           </a>
         </div>

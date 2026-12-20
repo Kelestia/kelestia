@@ -86,7 +86,7 @@ export function Invitation() {
         >
           The gathering place
         </a>
-        <p className="mt-10 text-[0.68rem] uppercase tracking-[0.28em] text-white/80">
+        <p className="mt-10 text-[0.68rem] uppercase tracking-[0.28em] text-white drop-shadow-[0_2px_12px_rgba(6,12,28,0.85)]">
           Kelestia — A Universe of Its Own.
         </p>
       </div>
