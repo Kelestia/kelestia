@@ -1,46 +1,71 @@
-import { whatIsKelestia } from "@/data/whatIsKelestia";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { AtmosphereLayers } from "@/components/art/AtmosphereLayers";
+import { art } from "@/data/art";
 import { site } from "@/data/site";
+import { whatIsKelestia } from "@/data/whatIsKelestia";
 
 export function WhatIsKelestia() {
+  const ref = useRef<HTMLElement>(null);
+  const [motionOn, setMotionOn] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    setMotionOn(true);
+    setVisible(false);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="what-is-kelestia"
-      className="prologue-stage what-is-band bg-[#060918]"
+      ref={ref}
+      className={`prologue-stage what-is-band bg-[#060918] ${motionOn ? "what-is-motion" : ""} ${visible ? "what-is-visible" : ""}`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_12%,rgba(185,149,245,0.14),transparent_44%),radial-gradient(ellipse_at_88%_78%,rgba(234,203,154,0.09),transparent_40%)]" />
+      <img
+        src={art.galaxyBackground}
+        alt=""
+        className="prologue-art object-[70%_center] opacity-80"
+      />
+      <AtmosphereLayers nebulaOpacity={0.26} dustOpacity={0.2} />
+      <div className="what-is-scrim" />
       <div className="prologue-fade-top fade-void-top" />
       <div className="prologue-fade-bottom fade-void-bottom" />
 
-      <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-3xl flex-col justify-center px-5 py-28 sm:px-8">
-        <p className="text-[0.68rem] uppercase tracking-[0.32em] text-gold/90">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-5 py-28 text-center sm:px-8">
+        <p className="what-is-reveal text-[0.68rem] uppercase tracking-[0.32em] text-gold/90">
           {whatIsKelestia.kicker}
         </p>
-        <h2 className="mt-5 font-display text-3xl leading-snug text-white sm:text-5xl">
+        <h2 className="what-is-reveal what-is-reveal-delay mt-6 font-display text-4xl leading-tight text-white sm:text-6xl lg:text-7xl">
           {whatIsKelestia.title}
         </h2>
-        <div className="mt-8 space-y-6 text-base leading-8 text-silver/86 sm:text-lg sm:leading-9">
-          {whatIsKelestia.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        <ul
-          className="interest-list mt-10"
-          aria-label="Interests that have a place in Kelestia"
-        >
-          {whatIsKelestia.interests.map((interest) => (
-            <li key={interest}>{interest}</li>
-          ))}
-        </ul>
-
-        <p className="mt-10 font-display text-xl tracking-[0.08em] text-silver/90 sm:text-2xl">
-          {whatIsKelestia.tagline}
+        <p className="what-is-reveal what-is-reveal-delay-2 mt-8 max-w-xl text-base leading-8 text-silver/86 sm:text-lg sm:leading-9">
+          {whatIsKelestia.body}
         </p>
         <a
           href={site.launchPost}
           target="_blank"
           rel="noopener noreferrer"
-          className="quiet-cta mt-8 w-fit px-7 py-3 text-xs"
+          className="what-is-reveal what-is-reveal-delay-3 mt-10 text-xs uppercase tracking-[0.18em] text-white/85 transition hover:text-white"
         >
           {whatIsKelestia.postLabel}
         </a>

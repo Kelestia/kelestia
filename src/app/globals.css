@@ -661,22 +661,39 @@ h3 {
   color: rgba(232, 229, 244, 0.78);
 }
 
-.interest-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 0.7rem;
-  padding: 0;
-  list-style: none;
+.what-is-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 48%, rgba(6, 9, 24, 0.42) 0%, rgba(6, 9, 24, 0.72) 62%, rgba(6, 9, 24, 0.88) 100%),
+    linear-gradient(180deg, rgba(6, 9, 24, 0.35) 0%, transparent 24%, transparent 76%, rgba(6, 9, 24, 0.55) 100%);
 }
 
-.interest-list li {
-  border: 1px solid rgba(232, 229, 244, 0.16);
-  background: rgba(6, 9, 24, 0.28);
-  padding: 0.45rem 0.8rem;
-  color: rgba(232, 229, 244, 0.86);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.what-is-motion .what-is-reveal {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition:
+    opacity 800ms ease,
+    transform 800ms ease;
+}
+
+.what-is-motion.what-is-visible .what-is-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.what-is-reveal-delay {
+  transition-delay: 120ms;
+}
+
+.what-is-reveal-delay-2 {
+  transition-delay: 240ms;
+}
+
+.what-is-reveal-delay-3 {
+  transition-delay: 360ms;
 }
 
 .what-is-band a:focus-visible {
@@ -897,6 +914,11 @@ h3 {
   .starlight-cursor,
   .unseen-lens {
     display: none;
+  }
+
+  .what-is-reveal {
+    opacity: 1;
+    transform: none;
   }
 
   .fragment-tablet,

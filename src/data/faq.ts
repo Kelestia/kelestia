@@ -3,13 +3,13 @@ export const faqItems = [
     id: "what-is-kelestia",
     question: "What is Kelestia?",
     answer:
-      "Kelestia is a multiverse of everything. It is an idea built around the freedom to explore different interests, create different things, and bring them together under one identity. This website is a prologue: a first public look at the atmosphere and the work, not a complete guide to everything that will exist.",
+      "Kelestia spans tech, stories, music, art, design and gaming, and it is a community.",
   },
   {
     id: "game-story-community",
     question: "Is this a game, a story, or a community?",
     answer:
-      "It can be more than one of those. Kelestia spans technology, software, cybersecurity, stories, music, art, design and gaming, and it is also about the people who join. Nothing here requires you to treat Kelestia as only one kind of project.",
+      "It can be more than one of those. Kelestia includes tech, stories, music, art, design, gaming, and the people who gather here.",
   },
   {
     id: "spoilers",
