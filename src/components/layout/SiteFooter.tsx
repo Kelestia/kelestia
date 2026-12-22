@@ -15,6 +15,14 @@ export function SiteFooter() {
           >
             Discord
           </Link>
+          <a
+            href={site.substack}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[0.68rem] uppercase tracking-[0.18em] text-silver/75 transition hover:text-white"
+          >
+            Substack
+          </a>
           <Link
             href="/terms"
             className="text-[0.68rem] uppercase tracking-[0.18em] text-silver/75 transition hover:text-white"

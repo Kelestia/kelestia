@@ -1,5 +1,6 @@
 export const sections = [
   { id: "arrival", label: "Arrival" },
+  { id: "what-is-kelestia", label: "What is Kelestia?" },
   { id: "preface", label: "Preface" },
   { id: "something-exists", label: "Something Exists" },
   { id: "the-unseen", label: "The Unseen" },
@@ -13,6 +14,7 @@ export const sections = [
 
 export const primaryNavSections = [
   { id: "arrival", label: "Arrival" },
+  { id: "what-is-kelestia", label: "What is Kelestia?" },
   { id: "preface", label: "Preface" },
   { id: "glimpses", label: "Glimpses" },
   { id: "fragments", label: "Fragments" },

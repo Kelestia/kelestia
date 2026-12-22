@@ -9,6 +9,7 @@ import { Invitation } from "@/components/prologue/Invitation";
 import { Preface } from "@/components/prologue/Preface";
 import { SomethingExists } from "@/components/prologue/SomethingExists";
 import { TheUnseen } from "@/components/prologue/TheUnseen";
+import { WhatIsKelestia } from "@/components/prologue/WhatIsKelestia";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -22,6 +23,7 @@ export default function HomePage() {
   return (
     <>
       <Arrival />
+      <WhatIsKelestia />
       <Preface />
       <SomethingExists />
       <TheUnseen />
