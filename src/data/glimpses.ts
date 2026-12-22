@@ -7,7 +7,7 @@ export const glimpses = [
     status: "Unfolding",
     image: art.heroUniverse,
     alt: "A ringed violet world and floating crystal citadels in deep space",
-    body: "Kelestia begins as a visual language: night skies, crystal light, distant architecture, and original worlds that do not need a finished atlas to feel inhabited. The artwork is not decoration around a product. It is one of the primary ways the multiverse is being discovered. New studies and environments will continue to appear as the work deepens.",
+    body: "The public site begins as a visual language: night skies, crystal light, distant architecture, and original worlds that do not need a finished atlas to feel inhabited. The artwork is not decoration around a product. It is one of the ways Kelestia is being discovered. New studies and environments will continue to appear as the work deepens.",
   },
   {
     id: "stories-motion",
